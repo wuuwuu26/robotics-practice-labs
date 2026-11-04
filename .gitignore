@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[co]
+*$py.class
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+*.npz
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Office temp files
+~$*
+
+# Simulation caches / outputs
+_plan_cache_*.npz
