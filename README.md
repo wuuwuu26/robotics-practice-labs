@@ -6,6 +6,19 @@ Course projects for **Robotics I Intensive Training** at Zhejiang University. Th
 
 > The lab reports are written in Chinese. Code comments mix Chinese and English as in the originals.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/lab1_workspace_scan.jpg" alt="SCARA arm scanning its reachable workspace in CoppeliaSim" width="49%">
+  <img src="docs/images/lab3_pick.jpg" alt="ZJU-I arm picking a block in the pick-and-place simulation" width="49%">
+</p>
+<p align="center"><sub>Left: the SCARA arm tracing its reachable workspace (Lab 1). Right: the 6-DOF arm picking a block in the pick-and-place task (Lab 3).</sub></p>
+
+<p align="center">
+  <img src="docs/images/lab2_fk_verify.jpg" alt="Forward-kinematics verification of the 6-DOF arm in CoppeliaSim" width="60%">
+</p>
+<p align="center"><sub>Forward-kinematics verification of the ZJU-I arm in CoppeliaSim, with the joint angles and computed end-effector pose in the console (Lab 2).</sub></p>
+
 ## Labs at a glance
 
 | Lab | Topic | Key tools | Report |
@@ -58,12 +71,20 @@ roslaunch scara2 gazebo.launch    # Gazebo
 
 **Run the CoppeliaSim part:** open `coppeliasim/lab1.ttt` and press *Run*; the Lua child script drives the arm and draws the trajectory.
 
+![SCARA arm sweeping the reachable workspace, with the joint-velocity graph](docs/images/lab1_workspace_scan.jpg)
+
 ## Lab 2 — Forward and inverse kinematics
 
 * Built a **modified DH** model of the ZJU-I 6-DOF desktop arm (7 frames, tool frame included).
 * Forward kinematics: computed end-effector position and **XY'Z' Euler angles** for 5 joint-angle groups.
 * Inverse kinematics: analytic solution enumerating up to 8 branches, filtered by joint limits, then the branch with the smallest total joint motion is selected.
 * Verified every group in CoppeliaSim through the ZeroMQ remote API in stepping mode.
+
+<p align="center">
+  <img src="docs/images/lab2_fk_verify.jpg" alt="FK verification in CoppeliaSim" width="60%">
+  <img src="docs/images/lab2_dh_frames.png" alt="Modified-DH frame assignment diagram" width="36%">
+</p>
+<p align="center"><sub>Left: forward-kinematics result verified in CoppeliaSim. Right: the modified-DH frame assignment used for the model.</sub></p>
 
 **Run**
 
@@ -86,6 +107,12 @@ Task: carry four blocks (two cubes, two triangular prisms) from the start platfo
 * **DLS (damped least squares)** numerical IK with multi-start seeds, joint-limit filtering and solution continuity along the path.
 * **Quintic polynomial** trajectories for free-space segments and **Cartesian linear interpolation** inside the pond.
 * Deterministic environment randomization by group number, with per-group planning caches (`.npz`) for fast replays.
+
+<p align="center">
+  <img src="docs/images/lab3_pick.jpg" alt="Suction cup gripping a block at the start platform" width="49%">
+  <img src="docs/images/lab3_place.jpg" alt="Arm carrying a block toward the goal platform" width="49%">
+</p>
+<p align="center"><sub>Left: picking a block from the start platform. Right: carrying it to the goal platform. Both run at 20 Hz stepping with ZMQ remote API.</sub></p>
 
 **Run**
 

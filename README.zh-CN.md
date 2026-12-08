@@ -6,6 +6,19 @@
 
 > 实验报告为中文；代码注释保留原始的中英文混排风格。
 
+## 效果截图
+
+<p align="center">
+  <img src="docs/images/lab1_workspace_scan.jpg" alt="SCARA 机械臂在 CoppeliaSim 中扫描可达工作空间" width="49%">
+  <img src="docs/images/lab3_pick.jpg" alt="ZJU-I 机械臂在抓取搬运仿真中吸取物块" width="49%">
+</p>
+<p align="center"><sub>左：SCARA 机械臂绘制可达工作空间（实验一）。右：六自由度机械臂在抓取搬运任务中吸取物块（实验三）。</sub></p>
+
+<p align="center">
+  <img src="docs/images/lab2_fk_verify.jpg" alt="六自由度机械臂正运动学在 CoppeliaSim 中的验证" width="60%">
+</p>
+<p align="center"><sub>ZJU-I 机械臂正运动学在 CoppeliaSim 中验证，控制台显示关节角与解算出的末端位姿（实验二）。</sub></p>
+
 ## 实验一览
 
 | 实验 | 内容 | 主要工具 | 报告 |
@@ -58,12 +71,20 @@ roslaunch scara2 gazebo.launch    # Gazebo
 
 **运行 CoppeliaSim 部分：** 打开 `coppeliasim/lab1.ttt`，点击 *Run*，内嵌 Lua 子脚本会驱动机械臂并绘制末端轨迹。
 
+![SCARA 机械臂扫描可达工作空间，右下为关节速度曲线](docs/images/lab1_workspace_scan.jpg)
+
 ## 实验二 —— 正逆运动学求解
 
 * 对 ZJU-I 六自由度桌面机械臂建立**改进 DH** 模型（含工具坐标系共 7 个坐标系）。
 * 正运动学：计算 5 组关节角对应的末端位置与 **XY'Z' 欧拉角**。
 * 逆运动学：解析法枚举最多 8 组分支，按关节限位筛选，再按关节运动量最小原则选取最终解。
 * 通过 ZeroMQ 远程 API 以 stepping 模式在 CoppeliaSim 中逐组验证。
+
+<p align="center">
+  <img src="docs/images/lab2_fk_verify.jpg" alt="CoppeliaSim 中的正运动学验证" width="60%">
+  <img src="docs/images/lab2_dh_frames.png" alt="改进 DH 坐标系分配图" width="36%">
+</p>
+<p align="center"><sub>左：在 CoppeliaSim 中验证的正运动学结果。右：建模所用的改进 DH 坐标系分配图。</sub></p>
 
 **运行**
 
@@ -86,6 +107,12 @@ python ik_analytic.py   # 纯数学解析逆解校核（无需仿真器）
 * **DLS（阻尼最小二乘）** 数值逆解，配合多初值、关节限位筛选与路径点解连续性。
 * 自由空间段采用**五次多项式**轨迹，染色池内采用**笛卡尔直线插补**。
 * 按组号进行确定性环境随机化，并按组缓存规划结果（`.npz`），支持快速复现。
+
+<p align="center">
+  <img src="docs/images/lab3_pick.jpg" alt="吸盘在起点平台吸取物块" width="49%">
+  <img src="docs/images/lab3_place.jpg" alt="机械臂把物块搬运到终点平台" width="49%">
+</p>
+<p align="center"><sub>左：在起点平台吸取物块。右：把物块搬运到终点平台。均为 20 Hz stepping + ZMQ 远程 API 实时仿真。</sub></p>
 
 **运行**
 
