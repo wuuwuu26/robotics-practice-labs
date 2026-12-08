@@ -114,6 +114,12 @@ Task: carry four blocks (two cubes, two triangular prisms) from the start platfo
 </p>
 <p align="center"><sub>Left: picking a block from the start platform. Right: carrying it to the goal platform. Both run at 20 Hz stepping with ZMQ remote API.</sub></p>
 
+Continuous pick-and-place in CoppeliaSim (a related ZJU-I slot-based task, recorded from the simulator):
+
+<p align="center">
+  <img src="docs/images/lab3_traj_sim.gif" alt="Pick-and-place trajectory planning in CoppeliaSim" width="68%">
+</p>
+
 **Run**
 
 1. Open `simulation/lab2_2.ttt` and start the ZeroMQ remote API server (port `23000`).

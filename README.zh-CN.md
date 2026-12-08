@@ -114,6 +114,12 @@ python ik_analytic.py   # 纯数学解析逆解校核（无需仿真器）
 </p>
 <p align="center"><sub>左：在起点平台吸取物块。右：把物块搬运到终点平台。均为 20 Hz stepping + ZMQ 远程 API 实时仿真。</sub></p>
 
+CoppeliaSim 中连续的抓取搬运过程（ZJU-I 槽位类任务，仿真录屏）：
+
+<p align="center">
+  <img src="docs/images/lab3_traj_sim.gif" alt="CoppeliaSim 中的抓取搬运轨迹规划" width="68%">
+</p>
+
 **运行**
 
 1. 打开 `simulation/lab2_2.ttt`，启动 ZeroMQ remote API 服务（端口 `23000`）。
